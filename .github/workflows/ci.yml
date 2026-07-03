@@ -1,0 +1,38 @@
+name: ci
+
+# Hard cross-language parity gate (DIVE-921): every push/PR proves the native
+# Python receipts stay byte-for-byte compatible with the real @5dive/openagent
+# JS library. If they ever drift, this fails and blocks the merge.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # The parity bridge verifies Python-signed receipts with the REAL lib.
+      - name: Install @5dive/openagent
+        run: npm init -y >/dev/null 2>&1 && npm install @5dive/openagent
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package + test deps
+        run: pip install -e ".[dev]"
+
+      - name: Run tests (incl. hard parity gate)
+        env:
+          OPENAGENT_PKG_DIR: ${{ github.workspace }}/node_modules/@5dive/openagent
+        run: pytest -v
