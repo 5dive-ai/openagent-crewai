@@ -29,7 +29,7 @@ work receipt**. That is exactly the claim, no more:
 - ✅ A real, reusable `did:key` per role, persisted to disk.
 - ✅ Each role's signature is added to the crew's receipt (additive co-sign).
 - ✅ The role → identity mapping is recorded in the signed `x-crew` extension.
-- ❌ Roles are **not** yet first-class *edges* in a reputation graph — the crew
+- ❌ Roles are **not** yet first-class *edges* in a reputation graph; the crew
   remains the receipt's `from`/`to`. Promoting per-role identities to graph edges
   is a deliberate future step; v1's data is already shaped for it (no re-minting).
 
@@ -41,7 +41,7 @@ work receipt**. That is exactly the claim, no more:
 - **Receipts** use the OpenAgent work-receipt format. Signing is native Python;
   no Node needed at runtime.
 - **Persona spec docs** (`<role>.persona.yaml`) are validated by the official
-  `@5dive/openagent` CLI (via `npx`) when it's available — the JS CLI stays the
+  `@5dive/openagent` CLI (via `npx`) when it's available. The JS CLI stays the
   single source of truth for the persona schema.
 
 ### Compatibility is enforced, not assumed
